@@ -65,17 +65,21 @@ div.totals {
     padding-left: 10px;
 }
 .panel {
-    content: attr(); /*empty*/
+    padding: 1rem;
 }
 ul#itemsList {
-    border: groove rgb(195, 159, 0) 4px;
+    border: groove rgb(195, 159, 0) 3px;
+    border-radius: 3px;
     max-width: 65%; 
     padding-left: 15px; 
     margin-left: 15px;
 }
+li {
+    margin: 5px
+}
 
 input {
-    background-color: #82Ea;
+    background-color: rgb(114, 52, 0); /*#82Ea;*/
     color: #fff;
 }
 
@@ -107,10 +111,6 @@ Read this entire page before beginning.
 Last week, you moved your Loot System from the terminal into a browser-based, event-driven application. You used buttons, event listeners, arrays of objects, and DOM manipulation to add loot, display items, and calculate their total value. This week, you'll build on that foundation by adding party size and loot splitting, while reorganizing the interface into a structured, responsive layout using CSS Grid.
 
 Users will enter a party size, add loot, see a running total, and split the total among party members. Buttons will trigger JavaScript functions, and the page will update without prompts or alerts.
-
-Important: Phase 1 keeps the loot array in memory while the page is open. You do not need to save data across page reloads.
-
-Do not use alert(), prompt(), or document.write(). Do not use console.log() to display results to users. All messages and results belong on the web page.
 
 Learning Objectives
 You will demonstrate:
