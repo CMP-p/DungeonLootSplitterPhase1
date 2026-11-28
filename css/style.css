@@ -112,18 +112,6 @@ Last week, you moved your Loot System from the terminal into a browser-based, ev
 
 Users will enter a party size, add loot, see a running total, and split the total among party members. Buttons will trigger JavaScript functions, and the page will update without prompts or alerts.
 
-Learning Objectives
-You will demonstrate:
-
-• Use of arrays to store structured data
-• Use of objects inside arrays
-• Use of loops to calculate totals
-• Use of loops to render content
-• Use of conditional validation using if statements
-• Dynamic DOM update
-• Use of event listeners
-• Separation of HTML, CSS, and JavaScript
-• Basic responsive design
 
 2. What Your Application Must Do
 Party setup
@@ -131,6 +119,7 @@ Provide a number input labeled Number of Party Members:
 Allow whole-number party sizes of 1 or greater. Check the party size before splitting loot.
 Users may add loot before entering a valid party size.
 Add loot
+
 Provide a text input labeled Loot Name:, a number input labeled Loot Value: that accepts cents, and an Add Loot button.
 When Add Loot is clicked, check the name and value. If valid, add an object to the loot array and update the visible loot list and running total.
 Reject an empty loot name, a missing or invalid number, and a negative value. Show a helpful message on the page.
@@ -139,6 +128,8 @@ Show every added loot item in the Loot List section.
 Show a running value labeled Total Loot in the Loot List section.
 Use loops to render the list and calculate the total from the array.
 Show money with two decimal places.
+
+
 Split loot
 Provide a Split Loot button.
 When clicked, check that the party size is valid and that there is loot to split.
@@ -148,76 +139,6 @@ Edge cases
 Handle an empty loot list, missing or invalid party size, negative loot values, and empty inputs. Display any error or status message in the page, not in an alert.
 
 3. Required Interface and Responsive Layout
-Use these exact visible titles and labels. You may choose your own colors, spacing, and decorative styling as long as the interface is readable and accessible.
-
-Page title: Dungeon Loot Splitter
-Section: Party Setup, with Number of Party Members:
-Section: Add Loot, with Loot Name:, Loot Value:, and the Add Loot button
-Section: Loot List, with the items and running Total Loot
-Section: Split Loot, with the Split Loot button, Total Loot, and Loot Per Party Member
-Section: Logic Explanation, written in your own words
-On screens narrower than 768px
-Use a mobile-first layout with sections stacked in this order: title, Party Setup, Add Loot, Loot List, Split Loot, Logic Explanation.
-
-At 768px and wider
-Use a two-column grid with four horizontal layout rows, with the title above the grid:
-
-Row 1: Dungeon Loot Splitter title across the full page width, above the two-column grid.
-Row 2: Party Setup on the left; Add Loot on the right.
-Row 3: Loot List and running Total Loot on the left; Split Loot button and results on the right.
-Row 4: Logic Explanation across both columns.
-The layout must visibly change at the breakpoint. Use at least one CSS media query with min-width: 768px.
-
-4. Project Files and Starter Code
-Create a new Repo named DungeonLootSplitterPhase1
-
-Use this required repository structure.
-
-/index.html
-/css/style.css
-/js/script.js
-/images/validation.png
-All HTML must be in /index.html.
-All image files must be in /images.
-All CSS must be in /css/style.css.
-All JavaScript must be in /js/script.js.
-
-The validation.png file is a screenshot showing the results of your W3C HTML validation. 
-
-Code Snippets
-These snippets are starting points, not finished solutions. Replace the placeholder headings with the required section titles and add the inputs, buttons, results, and any needed HTML elements.
-
-
-style.css starter
-* {
-    box-sizing: border-box;
-    font-family: Arial, sans-serif;
-}
-
-body {
-}
-
-header {
-}
-
-main {
-}
-
-.panel {
-}
-
-@media (min-width: 768px) {
-    main {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 1rem;
-    }
-
-    .reflection {
-        grid-column: span 2;
-    }
-}
-The HTML starter shows the required sections, but you must complete the layout and styling. Use semantic elements such as <header>, <main>, and <section>. See MDN: HTML accessibility and Section 508 accessible web design guidance.
 
 5. JavaScript Implementation Requirements
 State: array of objects
