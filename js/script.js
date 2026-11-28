@@ -9,10 +9,32 @@ const messageCodes = [
     'Please enter a valid positive number.',
     'This item already exists',
 ] //indexed array for updates to elementId 'Message', 
-//considering making these objects with {name:'msg', message:'str', color:'###'} to fix nested <p> tag & redundant code,
+//considering making these objects with {name:'msg', message:'str', color:'###'}
 
 const submitButton = document.getElementById('submitButton')
 submitButton.addEventListener('click', updateDom)
+
+const splitLoot = document.getElementById('splitLoot')
+splitLoot.addEventListener('click', myFunc)
+
+//new func
+function addLoot(){}
+function renderLoot() {
+    // check for valid positive int
+
+}
+function splitLoot() {
+    // Calculate the total from the array rather than maintaining two separate totals.
+    // Handle an empty loot list, missing or invalid party size, negative loot values, and empty inputs. Display any error or status message in the page, not in an alert
+}
+
+function validateSplit (partySize) {
+    document.getElementById('partySize')
+    document.getElementById('partySizeMessge')
+    if partySize <= 0 {
+        
+    }
+}
 
 function updateDom() {
     const name = document.getElementById('lootName').value
@@ -40,13 +62,14 @@ function updateDom() {
 
             ulItems.innerHTML = '' //resets inner elements before looping list
             for (let i=0; i<lootItems.length; i++) {
-                ulItems.innerHTML = ulItems.innerHTML + (`<li>${lootItems[i].name} - ${lootItems[i].value}</li>`)
-            }
+                ulItems.innerHTML = ulItems.innerHTML + (`<li>${lootItems[i].name} - ${lootItems[i].value.toFixed(2)}</li>`)
+            } 
 
             let totals = 0
             for (let i=0; i<lootItems.length; i++) {
                 totals += lootItems[i].value
-                totalValue.innerHTML = totals
+                totalValue.innerHTML = totals.toFixed(2)
+                // Displays to fixed values, but maintains original value
             }
             message.style.color = 'green'
             message.innerHTML = messageCodes[0]
@@ -108,7 +131,5 @@ function repeatName(newObj, lootItems) { //checks for repeat and exits early if 
 }
 
 
-/*Debugging Reflection:  short comment explaining what you observed, when the application's state changed, and when the screen updated.
 
-When using the debugging tool in chrome browser, I was able to watch the variable values update live. Whenever a variable was used in a comparison, the actual value of the variable being compared was displayed next to the comparison, so I'd be able to see if I was making a valid comparison. It wasn't until I stepped over the portion where the DOM actually gets manipulated, when there were visual changes to the actual HTML. */
 // // End of JS
