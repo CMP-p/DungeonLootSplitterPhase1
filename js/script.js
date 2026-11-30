@@ -26,7 +26,6 @@ function addLoot(){ // gets data, validates, adds to array, updates messaging if
     const validity = validEntry(name, value) //returns str
 
     if (validity === 'valid') { 
-        // console.log('Valid item, proceeding to check repeat >>') 
         const newItem = {name,value}
         let repeat = repeatName(newItem, lootItems)
 
@@ -35,7 +34,7 @@ function addLoot(){ // gets data, validates, adds to array, updates messaging if
             // renderLoot()
         }
         else {
-            // console.error('item is repeated, and rejected', repeat)
+            //'item is repeated, and rejected'
             message.style.color = 'red'
             message.innerHTML = messageCodes[3]
             return
@@ -43,19 +42,19 @@ function addLoot(){ // gets data, validates, adds to array, updates messaging if
     }
     // error messages depending on error
     else if (validity === messageCodes[1]) {
-        // console.error('missing item name')
+        //'missing item name'
         message.style.color = 'red'
         message.innerHTML = validity
         return
     }
     else if (validity === messageCodes[2]) {
-        // console.error('missing item value')
+        //'missing item value'
         message.style.color = 'red'
         message.innerHTML = validity
         return
     }
     else {
-        // console.error('Fatal fundamental Error')
+        //Fatal fundamental Error'
         message.innerHTML = 'ERROR'
         return
     }
@@ -102,14 +101,14 @@ function splitLoot() { //checks for valid inputs, then splits loot value by part
             newMessage = messageCodes[5]
             message.style.color = 'rgb(255, 0, 0)'
             message.innerHTML = newMessage
-            console.log('Must have atleast 1 Loot item to split between party members')
+            //'Must have atleast 1 Loot item to split between party members'
         }
     }
     else { //error for invalid party num
         message.style.color = 'rgb(255, 0, 0)'
         newMessage = messageCodes[4]
         message.innerHTML = newMessage
-        console.log('Must Enter Valid party members number')
+        //'Must Enter Valid party members number'
     }
 }
 
@@ -118,7 +117,7 @@ function validateSplit () { //checks for float, greater than one, and NaN result
     // that or delete the function lol, but this is a rather larger if block. Maybe it'd be better off as switch, since I have 3 values? for now, it's okay
     const partyMembers  = document.getElementById('partyMembers').value
     if (parseInt(partyMembers) <= 0 || parseFloat(partyMembers) > parseInt(partyMembers) || isNaN(parseInt(partyMembers))) { //checks if float, negative, or NaN
-            console.log('empty')
+            // Just one big check, separate messagesin future project
             return false
         }
         else {
