@@ -1,5 +1,3 @@
-// IMPORTANT, COMPLETE REFACTOR
-
 /* Dungeon loot splitter Phase 1 */
 
 const lootItems = []
@@ -20,8 +18,7 @@ const splitLootButton = document.getElementById('splitLootButton')
 splitLootButton.addEventListener('click', splitLoot)
 
 //new func
-function addLoot(){
-    // gets data, validates, adds to array
+function addLoot(){ // gets data, validates, adds to array, updates messaging if invalid
     const name = document.getElementById('lootName').value
     const value = parseFloat(document.getElementById('lootValue').value)
     const message = document.getElementById('Message')
@@ -65,8 +62,7 @@ function addLoot(){
     renderLoot()
 }
 
-function renderLoot() {
-    //displays array values and message to screen
+function renderLoot() { //displays array values and message to screen only after validation and adding new items
     const message = document.getElementById('Message')
     const ulItems = document.getElementById('itemsList')
     const totalValue = document.getElementById('totalValue')
@@ -117,9 +113,9 @@ function splitLoot() { //checks for valid inputs, then splits loot value by part
     }
 }
 
-function validateSplit () {
+function validateSplit () { //checks for float, greater than one, and NaN results
     // Potentially add message updates in here? to return message t/f? since it should validate loot length too
-    // that or delete the function lol, but this is is a rather larger if block. Maybe it'd be better off as switch, since I have 3 values?
+    // that or delete the function lol, but this is a rather larger if block. Maybe it'd be better off as switch, since I have 3 values? for now, it's okay
     const partyMembers  = document.getElementById('partyMembers').value
     if (parseInt(partyMembers) <= 0 || parseFloat(partyMembers) > parseInt(partyMembers) || isNaN(parseInt(partyMembers))) { //checks if float, negative, or NaN
             console.log('empty')
@@ -130,72 +126,14 @@ function validateSplit () {
         }
 }
 
-function lootTotal() {  //Totals values when called
+function lootTotal() {  //Totals loot items list when called
     let totalValue = 0
-    for (i=0; i<lootItems.length; i++) {
+    for (let i=0; i<lootItems.length; i++) {
         totalValue += lootItems[i].value
     }
     return totalValue
 }
 
-// function updateDom() {
-//     const name = document.getElementById('lootName').value
-//     const value = parseFloat(document.getElementById('lootValue').value)
-//     const message = document.getElementById('Message')
-//     const ulItems = document.getElementById('itemsList')
-//     const totalValue = document.getElementById('totalValue')
-//     console.log('total value', totalValue, typeof totalValue)
-
-
-
-//     // console.log(`Entered new item & value: ${name}:${value}\n`,
-//     //     'message before altering:',message.outerHTML)
-
-//     const validity = validEntry(name, value) //returns str
-    
-//     if (validity === 'valid') { 
-//         // console.log('Valid item, proceeding to check repeat >>') 
-//         const newItem = {name,value}
-//         let repeat = repeatName(newItem, lootItems)
-
-//         if (!repeat){ // Adds new object to list only if not repeated or invalid
-//             // console.log('Item not repeated, adding to list')
-//             lootItems.push(newItem)
-//             // RENDER LOOT HERE
-//             ulItems.innerHTML = '' //resets inner elements before looping list
-//             for (let i=0; i<lootItems.length; i++) {
-//                 ulItems.innerHTML = ulItems.innerHTML + (`<li>${lootItems[i].name} - ${lootItems[i].value.toFixed(2)}</li>`)
-//             } 
-//             totalValue.innerHTML = lootTotal().toFixed(2)      
-//             message.style.color = 'green'//rgb(0,255,0
-//             message.innerHTML = messageCodes[0]
-//             // console.log('new message', message.innerHTML)
-
-//         }
-//         else {
-//             // console.error('item is repeated, and rejected', repeat)
-//             message.style.color = 'red'
-//             message.innerHTML = messageCodes[3]
-//         }
-//     }
-//     // error messages depending on error
-//     else if (validity === messageCodes[1]) {
-//         // console.error('missing item name')
-//         message.style.color = 'red'
-//         message.innerHTML = validity
-//     }
-//     else if (validity === messageCodes[2]) {
-//         // console.error('missing item value')
-//         message.style.color = 'red'
-//         message.innerHTML = validity
-//     }
-//     else {
-//         // console.error('Fatal fundamental Error')
-//         message.innerHTML = 'ERROR'
-//     }
-
-//     // console.log(`new list length ${lootItems.length}\n actual array:`, lootItems,'\n')
-// }
 
 function validEntry(name, value) { // simple str and int validation
     let validity = 'valid'
@@ -225,7 +163,5 @@ function repeatName(newObj, lootItems) { //checks for repeat and exits early if 
     }
     return repeat
 }
-
-
 
 // // End of JS
